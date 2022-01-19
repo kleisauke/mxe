@@ -349,9 +349,12 @@ PKG_CHECKSUM = \
 CHECK_PKG_ARCHIVE = \
     $(if $($(1)_SOURCE_TREE),\
         $(PRINTF_FMT) '[local]' '$(1)' '$($(1)_SOURCE_TREE)' | $(RTRIM)\
-    $(else),$(if $(SKIP_CHECKSUM),true, \
+    $(else),\
         [ '$($(1)_CHECKSUM)' == "`$$(call PKG_CHECKSUM,$(1),$(2))`" ]\
-    ))
+    )
+
+CHECK_PKG_ARCHIVE_SKIPPABLE = \
+    $(if $(SKIP_CHECKSUM),true,$(call CHECK_PKG_ARCHIVE,$(1),$(2)))
 
 ESCAPE_PKG = \
 	echo '$($(1)_FILE)' | perl -lpe 's/([^A-Za-z0-9])/sprintf("%%%02X", ord($$$$1))/seg'
@@ -369,11 +372,11 @@ DOWNLOAD_PKG_ARCHIVE = \
     $(else),\
         mkdir -p '$(PKG_DIR)' && ( \
             ($(WGET) -T 30 -t 3 -O '$(TMP_FILE)' '$($(1)_URL)' && \
-             $(call CHECK_PKG_ARCHIVE,$(1),'$(TMP_FILE)')) \
+             $(call CHECK_PKG_ARCHIVE_SKIPPABLE,$(1),'$(TMP_FILE)')) \
             $(if $($(1)_URL_2), \
                 || (echo "MXE Warning! Downloading $(1) from second URL." >&2 && \
                     $(WGET) -T 30 -t 3 -O '$(TMP_FILE)' '$($(1)_URL_2)' && \
-                    $(call CHECK_PKG_ARCHIVE,$(1),'$(TMP_FILE)'))) \
+                    $(call CHECK_PKG_ARCHIVE_SKIPPABLE,$(1),'$(TMP_FILE)'))) \
             $(if $(MXE_NO_BACKUP_DL),, \
                 || $(BACKUP_DOWNLOAD)) \
         ) && cat '$(TMP_FILE)' \
@@ -738,7 +741,7 @@ download-only-$($(1)_FILE)::
 	    ($(call DOWNLOAD_PKG_ARCHIVE,$(1))) &> '$(LOG_DIR)/$(TIMESTAMP)/$(1)-download'; \
 	    grep 'MXE Warning' '$(LOG_DIR)/$(TIMESTAMP)/$(1)-download'; \
 	    ln -sf '$(TIMESTAMP)/$(1)-download' '$(LOG_DIR)/$(1)-download'; \
-	    if ! $(call CHECK_PKG_ARCHIVE,$(1)); then \
+	    if ! $(call CHECK_PKG_ARCHIVE_SKIPPABLE,$(1)); then \
 	        echo; \
 	        echo 'Download failed or wrong checksum of package $(1)!'; \
 	        echo '------------------------------------------------------------'; \
