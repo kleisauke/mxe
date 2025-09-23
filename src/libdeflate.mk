@@ -5,10 +5,8 @@ $(PKG)_WEBSITE  := https://github.com/ebiggers/libdeflate
 $(PKG)_DESCR    := libdeflate
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 1.27
-$(PKG)_CHECKSUM := ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb
+$(PKG)_CHECKSUM := fd87458fadf2cbac51d66762c81f41ed7c7a2bb42047f3c4e6cb74675bae9c72
 $(PKG)_GH_CONF  := ebiggers/libdeflate/releases,v
-$(PKG)_SUBDIR   := $(PKG)-$($(PKG)_VERSION)
-$(PKG)_URL      := https://github.com/ebiggers/libdeflate/archive/v$($(PKG)_VERSION).tar.gz
 $(PKG)_DEPS     := cc
 
 define $(PKG)_BUILD

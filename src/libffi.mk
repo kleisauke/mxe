@@ -5,9 +5,7 @@ $(PKG)_WEBSITE  := https://sourceware.org/libffi/
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 3.8.3
 $(PKG)_CHECKSUM := ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
-$(PKG)_GH_CONF  := libffi/libffi/releases/downloads,v
-$(PKG)_SUBDIR   := $(PKG)-$($(PKG)_VERSION)
-$(PKG)_FILE     := $(PKG)-$($(PKG)_VERSION).tar.gz
+$(PKG)_GH_CONF  := libffi/libffi/releases,v
 $(PKG)_TARGETS  := $(BUILD) $(MXE_TARGETS)
 $(PKG)_DEPS     := cc
 
