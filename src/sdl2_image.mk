@@ -6,7 +6,7 @@ $(PKG)_DESCR    := SDL2_image
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 2.8.12
 $(PKG)_CHECKSUM := 26f07b431d09a9fb2cd759268030a1c34de44328d17f2a304f0612703a0d8cab
-$(PKG)_GH_CONF  := libsdl-org/SDL_image/releases,release-
+$(PKG)_GH_CONF  := libsdl-org/SDL_image/tags,release-
 $(PKG)_DEPS     := cc jpeg libpng libwebp sdl2 tiff
 
 define $(PKG)_UPDATE
