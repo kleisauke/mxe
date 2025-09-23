@@ -5,7 +5,7 @@ $(PKG)_WEBSITE  := https://www.libsdl.org/
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 2.4.0
 $(PKG)_CHECKSUM := 0d26aa8c945644b39e1b3cd21b692ed1332eba2bdc623a383bfbc4b2be6e76d3
-$(PKG)_GH_CONF  := libsdl-org/SDL_net/releases,release-
+$(PKG)_GH_CONF  := libsdl-org/SDL_net/tags,release-
 $(PKG)_DEPS     := cc sdl2
 
 define $(PKG)_UPDATE

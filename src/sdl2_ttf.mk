@@ -6,7 +6,7 @@ $(PKG)_DESCR    := SDL2_ttf
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 2.24.0
 $(PKG)_CHECKSUM := 2c45241a56203a59d66ec6b4eae9457e5675fc609376566a257391fd29d341a2
-$(PKG)_GH_CONF  := libsdl-org/SDL_ttf/releases,release-
+$(PKG)_GH_CONF  := libsdl-org/SDL_ttf/tags,release-
 $(PKG)_DEPS     := cc freetype harfbuzz sdl2
 
 define $(PKG)_UPDATE

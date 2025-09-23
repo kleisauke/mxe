@@ -6,7 +6,7 @@ $(PKG)_DESCR    := SDL2_mixer
 $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 2.8.2
 $(PKG)_CHECKSUM := bcd36dc5df23f2a8a89ea518a323dcdde0e296bdcd9b3427d933c21165ca42ce
-$(PKG)_GH_CONF  := libsdl-org/SDL_mixer/releases,release-
+$(PKG)_GH_CONF  := libsdl-org/SDL_mixer/tags,release-
 $(PKG)_DEPS     := cc libmodplug mpg123 ogg opusfile sdl2 smpeg2 vorbis
 
 define $(PKG)_UPDATE

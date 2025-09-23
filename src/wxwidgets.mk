@@ -7,6 +7,7 @@ $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 3.3.4
 $(PKG)_CHECKSUM := 815c16cafa4fcbfcf25c5c0a3418309c62257b8a3b6f91d85a1367a134f98c98
 $(PKG)_GH_CONF  := wxWidgets/wxWidgets/releases/latest,v,,,,.tar.bz2
+$(PKG)_SUBDIR   := wxWidgets-$($(PKG)_VERSION)
 $(PKG)_DEPS     := cc expat jpeg libiconv libpng sdl tiff zlib
 
 define $(PKG)_BUILD

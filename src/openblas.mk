@@ -7,6 +7,7 @@ $(PKG)_IGNORE   :=
 $(PKG)_VERSION  := 0.3.34
 $(PKG)_CHECKSUM := cd7e129868320cc2d033afa920e31202dfe0b8066a5b66661900ccc0f197dfed
 $(PKG)_GH_CONF  := xianyi/OpenBLAS/releases/latest,v
+$(PKG)_SUBDIR   := OpenBLAS-$($(PKG)_VERSION)
 $(PKG)_DEPS     := cc pthreads
 
 # openblas has it's own optimised versions of netlib lapack that
