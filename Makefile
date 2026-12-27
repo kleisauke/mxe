@@ -360,7 +360,11 @@ CHECK_PKG_ARCHIVE = \
     )
 
 CHECK_PKG_ARCHIVE_SKIPPABLE = \
-    $(if $(SKIP_CHECKSUM),true,$(call CHECK_PKG_ARCHIVE,$(1),$(2)))
+    $(if $(or $($(1)_SKIP_CHECKSUM),$(SKIP_CHECKSUM)),\
+        true\
+    $(else),\
+        $(call CHECK_PKG_ARCHIVE,$(1),$(2))\
+    )
 
 ESCAPE_PKG = \
 	echo '$($(1)_FILE)' | perl -lpe 's/([^A-Za-z0-9])/sprintf("%%%02X", ord($$$$1))/seg'
